@@ -59,7 +59,6 @@ class LinkedList implements LinkedListType {
     this.length += 1;
   }
 
-  // todo: handle edge case properly
   delete(idx: number): void {
     let i = 1;
     let currentNode = this.head;
@@ -85,6 +84,11 @@ class LinkedList implements LinkedListType {
     if (nextNode && prevNode) {
       nextNode.prev = prevNode;
       prevNode.next = nextNode;
+    }
+
+    if (!nextNode && !prevNode) {
+      this.head = null;
+      this.tail = null;
     }
 
     this.length -= 1;
